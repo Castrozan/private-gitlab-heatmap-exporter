@@ -7,6 +7,7 @@ pkgs.mkShell {
     (pkgs.python312.withPackages (packages: [
       packages.python-gitlab
       packages.svgwrite
+      packages.hypothesis
     ]))
   ];
 }
