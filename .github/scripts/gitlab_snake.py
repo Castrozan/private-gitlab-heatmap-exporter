@@ -7,7 +7,7 @@ import sys
 import gitlab
 import requests
 
-from gitlab_heatmap import get_contribution_dates
+from gitlab_push_events import get_contribution_dates
 
 
 def generate_snake_svg(contribution_counter, output_path="gitlab-snk.svg"):

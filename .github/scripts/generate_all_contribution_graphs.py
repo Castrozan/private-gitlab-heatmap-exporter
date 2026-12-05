@@ -4,7 +4,8 @@ import sys
 import gitlab
 import requests
 
-from gitlab_heatmap import get_contribution_dates, generate_svg
+from contribution_heatmap.heatmap_card import generate_svg
+from gitlab_push_events import get_contribution_dates
 from gitlab_snake import generate_snake_svg
 
 GITLAB_URL = os.environ.get("GITLAB_URL")
