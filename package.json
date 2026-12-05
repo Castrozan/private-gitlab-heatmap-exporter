@@ -5,6 +5,6 @@
     "generate-snake-animation": "3.5.0"
   },
   "scripts": {
-    "test": "node --test .github/scripts/snake_animation.test.mjs"
+    "test": "node --test .github/scripts/snake_animation.test.mjs .github/scripts/snake_calendar.test.mjs"
   }
 }

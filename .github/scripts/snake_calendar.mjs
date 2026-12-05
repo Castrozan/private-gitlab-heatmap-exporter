@@ -1,3 +1,25 @@
+export const MINIMUM_MONTH_LABEL_SPACING_COLUMNS = 3;
+
+export function monthLabelColumns(firstWeek, columnCount) {
+  const weekStarts = Array.from({ length: columnCount }, (_, column) => {
+    const date = new Date(firstWeek);
+    date.setDate(date.getDate() + column * 7);
+    return date;
+  });
+  const monthStartColumns = weekStarts.flatMap((date, column) =>
+    date.getDate() <= 7 ? [column] : [],
+  );
+  const firstMonthStartColumn = monthStartColumns[0] ?? columnCount;
+  const columns =
+    firstMonthStartColumn >= MINIMUM_MONTH_LABEL_SPACING_COLUMNS
+      ? [0, ...monthStartColumns]
+      : monthStartColumns;
+  return columns.map((column) => ({
+    column,
+    month: weekStarts[column].toLocaleDateString("en-US", { month: "short" }),
+  }));
+}
+
 export function frameSnake(svg, contributions, palette) {
   const width = Number(svg.match(/\bwidth="(\d+)"/)[1]);
   const height = 212;
@@ -12,19 +34,10 @@ export function frameSnake(svg, contributions, palette) {
   const total = Object.entries(contributions)
     .filter(([date]) => start <= date && date <= end)
     .reduce((sum, [, count]) => sum + count, 0);
-  const labels = [];
-  const visitedMonths = new Set();
-  for (let column = 0; column * 13 < width - 26; column++) {
-    const date = new Date(firstWeek);
-    date.setDate(date.getDate() + column * 7);
-    const month = date.getMonth();
-    if (column !== 0 && (date.getDate() > 7 || visitedMonths.has(month)))
-      continue;
-    visitedMonths.add(month);
-    labels.push(
-      `<text x="${44 + column * 13}" y="42">${date.toLocaleDateString("en-US", { month: "short" })}</text>`,
-    );
-  }
+  const labels = monthLabelColumns(firstWeek, Math.ceil((width - 26) / 13)).map(
+    ({ column, month }) =>
+      `<text x="${44 + column * 13}" y="42">${month}</text>`,
+  );
   for (const [row, day] of [
     [1, "Mon"],
     [3, "Wed"],
